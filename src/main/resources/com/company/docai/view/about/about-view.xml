@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://aboutView.title"
+      focusMode="NO_FOCUS">
+    <layout>
+        <vbox id="aboutRoot" classNames="about" padding="false">
+            <card id="docaiCard" classNames="about-hero" width="100%">
+                <headerPrefix>
+                    <svgIcon id="productLogo" resource="themes/jmix-docai-aura/images/logo.svg" size="48px"
+                             classNames="brand-card-logo"/>
+                </headerPrefix>
+                <title>
+                    <h2 id="productName" text="msg://com.company.docai.view.main/applicationTitle.text"/>
+                </title>
+                <subtitle>
+                    <div id="badges" classNames="about-badges">
+                        <badge id="jmixBadge"/>
+                        <badge id="licenseBadge" text="msg://licenseBadge.text" classNames="v-neutral"/>
+                    </div>
+                </subtitle>
+                <content>
+                    <p classNames="about-description" text="msg://docaiCard.text"/>
+                </content>
+                <footer>
+                    <div id="docaiLinks" classNames="about-actions"/>
+                    <div id="socialLinks" classNames="about-social"/>
+                </footer>
+            </card>
+            <div id="cards" classNames="about-cards" width="100%">
+                <card id="jmixCard" width="100%">
+                    <title>
+                        <h3 classNames="card-title" text="msg://jmixCard.title"/>
+                    </title>
+                    <content>
+                        <vbox classNames="about-card-body" padding="false" spacing="false">
+                            <p classNames="about-text" text="msg://jmixCard.text"/>
+                            <vbox id="jmixLinks" classNames="card-rows" padding="false" spacing="false"/>
+                        </vbox>
+                    </content>
+                </card>
+                <card id="learnCard" width="100%">
+                    <title>
+                        <h3 classNames="card-title" text="msg://learnCard.title"/>
+                    </title>
+                    <content>
+                        <vbox id="learnLinks" classNames="card-rows" padding="false" spacing="false"/>
+                    </content>
+                </card>
+            </div>
+        </vbox>
+    </layout>
+</view>

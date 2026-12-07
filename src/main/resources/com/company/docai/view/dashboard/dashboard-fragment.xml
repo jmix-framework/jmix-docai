@@ -2,9 +2,9 @@
 <fragment xmlns="http://jmix.io/schema/flowui/fragment">
     <content>
         <vbox id="dashboardRoot" classNames="dashboard" padding="false">
-            <vbox id="welcome" classNames="dashboard-welcome" padding="false" spacing="false">
-                <h2 id="greeting" classNames="dashboard-greeting"/>
-                <span id="summaryLine" classNames="dashboard-summary-line"/>
+            <vbox id="welcome" classNames="page-header" padding="false" spacing="false">
+                <h2 id="greeting" classNames="page-heading"/>
+                <span id="summaryLine" classNames="page-summary-line"/>
             </vbox>
             <vbox id="askBox" classNames="dashboard-ask" padding="false" visible="false">
                 <hbox id="questionRow" classNames="dashboard-question-row" width="100%" alignItems="CENTER"
@@ -34,45 +34,45 @@
                 <vbox id="mainColumn" classNames="dashboard-main-column" padding="false">
                     <card id="upcomingCard" classNames="dashboard-card dashboard-upcoming-card" width="100%">
                         <title>
-                            <h3 classNames="dashboard-card-title" text="msg://upcomingCard.title"/>
+                            <h3 classNames="card-title" text="msg://upcomingCard.title"/>
                         </title>
                         <content>
-                            <vbox id="upcomingBox" classNames="dashboard-rows" padding="false" spacing="false"/>
+                            <vbox id="upcomingBox" classNames="card-rows" padding="false" spacing="false"/>
                         </content>
                     </card>
                     <card id="untypedCard" classNames="dashboard-card dashboard-untyped-card" width="100%">
                         <title>
-                            <h3 id="untypedTitle" classNames="dashboard-card-title dashboard-card-counted"
+                            <h3 id="untypedTitle" classNames="card-title dashboard-card-counted"
                                 text="msg://untypedCard.title"/>
                         </title>
                         <content>
-                            <vbox id="untypedBox" classNames="dashboard-rows" padding="false" spacing="false"/>
+                            <vbox id="untypedBox" classNames="card-rows" padding="false" spacing="false"/>
                         </content>
                     </card>
                     <card id="activityCard" classNames="dashboard-card dashboard-activity-card" width="100%">
                         <title>
-                            <h3 classNames="dashboard-card-title" text="msg://activityCard.title"/>
+                            <h3 classNames="card-title" text="msg://activityCard.title"/>
                         </title>
                         <content>
-                            <vbox id="activityBox" classNames="dashboard-rows" padding="false" spacing="false"/>
+                            <vbox id="activityBox" classNames="card-rows" padding="false" spacing="false"/>
                         </content>
                     </card>
                 </vbox>
                 <vbox id="sideColumn" classNames="dashboard-side-column" padding="false">
                     <card id="chatsCard" classNames="dashboard-card dashboard-chats-card" width="100%" visible="false">
                         <title>
-                            <h3 classNames="dashboard-card-title" text="msg://chatsCard.title"/>
+                            <h3 classNames="card-title" text="msg://chatsCard.title"/>
                         </title>
                         <headerSuffix>
                             <button id="allChatsButton" text="msg://allChatsButton.text" themeNames="tertiary"/>
                         </headerSuffix>
                         <content>
-                            <vbox id="chatsBox" classNames="dashboard-rows" padding="false" spacing="false"/>
+                            <vbox id="chatsBox" classNames="card-rows" padding="false" spacing="false"/>
                         </content>
                     </card>
                     <card id="summaryCard" classNames="dashboard-card dashboard-summary-card" width="100%">
                         <title>
-                            <h3 classNames="dashboard-card-title" text="msg://summaryCard.title"/>
+                            <h3 classNames="card-title" text="msg://summaryCard.title"/>
                         </title>
                         <content>
                             <vbox id="summaryBox" classNames="dashboard-summary" padding="false" spacing="false"/>

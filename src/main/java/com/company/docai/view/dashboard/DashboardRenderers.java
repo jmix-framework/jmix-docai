@@ -76,7 +76,7 @@ public class DashboardRenderers {
     private Div texts(String name, String details) {
         Div texts = uiComponents.create(Div.class);
         texts.addClassName("dashboard-row-texts");
-        texts.add(text(name, "dashboard-row-name"), text(details, "dashboard-row-details"));
+        texts.add(text(name, "card-row-name"), text(details, "dashboard-row-details"));
 
         return texts;
     }
@@ -128,7 +128,7 @@ public class DashboardRenderers {
         String event = " · " + eventOf(activity) + " · " + activity.document().getName();
 
         Span line = uiComponents.create(Span.class);
-        line.addClassName("dashboard-row-name");
+        line.addClassName("card-row-name");
         line.add(text(name, "dashboard-row-author"), text(event, "dashboard-row-event"));
 
         return row(open, avatarOf(activity, name), line, timeOf(activity.time(), now));
@@ -156,7 +156,7 @@ public class DashboardRenderers {
      * Builds the row of an own recent chat: its icon, its title and how long ago its last message came.
      */
     public Div chatRow(RecentChat chat, ZonedDateTime now, Runnable open) {
-        return row(open, chatIcon(chat), text(chat.title(), "dashboard-row-name"), timeOf(chat.time(), now));
+        return row(open, chatIcon(chat), text(chat.title(), "card-row-name"), timeOf(chat.time(), now));
     }
 
     private Component chatIcon(RecentChat chat) {
@@ -227,12 +227,12 @@ public class DashboardRenderers {
 
     private Div row(Runnable open, Component... content) {
         NativeButton button = uiComponents.create(NativeButton.class);
-        button.addClassName("dashboard-row-open");
+        button.addClassName("card-row-open");
         button.add(content);
         button.addClickListener(click -> open.run());
 
         Div row = uiComponents.create(Div.class);
-        row.addClassName("dashboard-row");
+        row.addClassName("card-row");
         row.add(button);
 
         return row;

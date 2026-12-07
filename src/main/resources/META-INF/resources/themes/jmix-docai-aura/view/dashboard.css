@@ -1,5 +1,6 @@
-/* The dashboard at the root of the main view: the cards stand in one, two or three columns by the width that the
-   window and the menu leave the dashboard */
+/* The dashboard at the root of the main view: the header of the page, then the cards in one, two or three columns by
+   the width that the window and the menu leave the dashboard; the titles of the cards and their rows are in
+   card-pages.css */
 
 .dashboard {
     flex: none;
@@ -8,17 +9,17 @@
     container: dashboard / inline-size;
 }
 
-.dashboard-welcome {
+.page-header {
     gap: var(--vaadin-gap-xs);
 }
 
-.dashboard-greeting {
+.page-heading {
     margin: 0;
     font-size: var(--aura-font-size-xl);
     font-weight: var(--aura-font-weight-semibold);
 }
 
-.dashboard-summary-line {
+.page-summary-line {
     color: var(--vaadin-text-color-secondary);
 }
 
@@ -100,13 +101,6 @@
     container: dashboard-card / inline-size;
 }
 
-.dashboard-card-title {
-    margin: 0;
-    font-size: var(--vaadin-card-title-font-size);
-    font-weight: var(--vaadin-card-title-font-weight);
-    line-height: var(--vaadin-card-title-line-height);
-}
-
 .dashboard-card-counted::after {
     content: attr(data-count);
     margin-inline-start: var(--vaadin-gap-s);
@@ -114,49 +108,8 @@
     font-weight: var(--aura-font-weight-regular);
 }
 
-.dashboard-rows,
 .dashboard-summary {
     width: 100%;
-}
-
-.dashboard-row {
-    display: flex;
-    align-items: center;
-    column-gap: var(--vaadin-gap-s);
-    width: 100%;
-    min-width: 0;
-}
-
-.dashboard-row-open {
-    display: flex;
-    flex: 1 1 0;
-    align-items: center;
-    gap: var(--vaadin-gap-s);
-    min-width: 0;
-    padding: var(--vaadin-padding-xs) var(--vaadin-padding-s);
-    border: none;
-    border-radius: var(--vaadin-radius-m);
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-
-.dashboard-row-open:hover {
-    background: var(--vaadin-background-container);
-}
-
-.dashboard-row-open:focus-visible {
-    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
-}
-
-.dashboard-row-name {
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }
 
 .dashboard-row-author {
@@ -190,7 +143,7 @@
     min-width: 0;
 }
 
-.dashboard-upcoming-card .dashboard-row-open {
+.dashboard-upcoming-card .card-row-open {
     align-items: baseline;
 }
 
@@ -199,7 +152,7 @@
         flex-wrap: wrap;
     }
 
-    .dashboard-row-texts .dashboard-row-name {
+    .dashboard-row-texts .card-row-name {
         flex-basis: 100%;
     }
 
@@ -209,11 +162,11 @@
 }
 
 @container dashboard-card (width < 28rem) {
-    .dashboard-untyped-card .dashboard-row {
+    .dashboard-untyped-card .card-row {
         flex-wrap: wrap;
     }
 
-    .dashboard-untyped-card .dashboard-row-open {
+    .dashboard-untyped-card .card-row-open {
         flex-basis: 100%;
     }
 }

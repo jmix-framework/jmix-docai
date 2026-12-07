@@ -1,3 +1,5 @@
+import org.springframework.boot.gradle.tasks.buildinfo.BuildInfo
+
 plugins {
     id 'io.jmix' version '3.1.0'
     id 'java'
@@ -9,6 +11,14 @@ apply plugin: 'com.vaadin'
 
 jmix {
     bomVersion = '3.1.0'
+}
+
+// the Jmix plugin generates META-INF/build-info.properties, so a second springBoot { buildInfo() } fails on
+// bootBuildInfo; the About view names the version of Jmix from it
+tasks.withType(BuildInfo).configureEach {
+    properties {
+        additional.put('jmixVersion', jmix.bomVersion)
+    }
 }
 
 group = 'com.company'

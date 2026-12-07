@@ -22,6 +22,8 @@
         </menu>
     </menu>
 
+    <item view="AboutView" title="msg://com.company.docai.view.about/aboutView.title" icon="INFO_CIRCLE"/>
+
     <menu id="security" visible="false"/>
     <menu id="dynat" visible="false"/>
     <menu id="aitls" visible="false"/>

@@ -1,0 +1,53 @@
+/* What the pages of cards share, the dashboard and the About page: the titles of the cards and their rows */
+
+.card-title {
+    margin: 0;
+    font-size: var(--vaadin-card-title-font-size);
+    font-weight: var(--vaadin-card-title-font-weight);
+    line-height: var(--vaadin-card-title-line-height);
+}
+
+.card-rows {
+    width: 100%;
+}
+
+.card-row {
+    display: flex;
+    align-items: center;
+    column-gap: var(--vaadin-gap-s);
+    width: 100%;
+    min-width: 0;
+}
+
+.card-row-open {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--vaadin-gap-s);
+    min-width: 0;
+    padding: var(--vaadin-padding-xs) var(--vaadin-padding-s);
+    border: none;
+    border-radius: var(--vaadin-radius-m);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.card-row-open:hover {
+    background: var(--vaadin-background-container);
+}
+
+.card-row-open:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+}
+
+.card-row-name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

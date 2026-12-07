@@ -1,0 +1,145 @@
+/* The About page: the card of DocAI across the page, then the cards of Jmix and of learning it in one column, or in two
+   from the width at which the dashboard takes two */
+
+.about {
+    flex: none;
+    width: 100%;
+    gap: var(--vaadin-gap-l);
+    container: about / inline-size;
+}
+
+.about-hero {
+    --vaadin-card-title-font-size: var(--aura-font-size-xl);
+    --vaadin-card-title-font-weight: var(--aura-font-weight-semibold);
+}
+
+.about-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vaadin-gap-xs);
+    margin-block-start: var(--vaadin-gap-xs);
+}
+
+.about-description {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.about-actions,
+.about-social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vaadin-gap-xs);
+}
+
+.about-action {
+    --vaadin-icon-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: var(--vaadin-gap-s);
+    padding: var(--vaadin-padding-block-container) var(--vaadin-padding-m);
+    border: 1px solid var(--vaadin-border-color-secondary);
+    border-radius: var(--vaadin-radius-m);
+    background: var(--aura-accent-color);
+    box-shadow: var(--aura-shadow-s);
+    color: var(--aura-accent-contrast-color);
+    font-weight: var(--aura-font-weight-semibold);
+    text-decoration: none;
+}
+
+.about-action:hover {
+    background: color-mix(in srgb, var(--aura-accent-color) 88%, var(--aura-accent-contrast-color));
+}
+
+.about-action:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+    outline-offset: 2px;
+}
+
+.about-social-link {
+    --vaadin-icon-size: 1.25rem;
+    display: flex;
+    padding: var(--vaadin-padding-s);
+    border-radius: var(--vaadin-radius-m);
+    color: var(--vaadin-text-color-secondary);
+}
+
+.about-social-link:hover {
+    background: var(--vaadin-background-container);
+    color: var(--vaadin-text-color);
+}
+
+.about-social-link:focus-visible {
+    outline: var(--vaadin-focus-ring-width) solid var(--vaadin-focus-ring-color);
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--vaadin-gap-l);
+}
+
+@container about (width >= 56rem) {
+    .about-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.about-card-body {
+    gap: var(--vaadin-gap-m);
+}
+
+.about-text {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.about-link {
+    gap: var(--vaadin-gap-m);
+    padding-block: var(--vaadin-padding-s);
+}
+
+.about-link-tile {
+    --vaadin-icon-size: 1.25rem;
+    display: flex;
+    flex: none;
+    padding: var(--vaadin-padding-s);
+    border-radius: var(--vaadin-radius-s);
+    color: var(--aura-accent-text-color);
+}
+
+.about-link-texts {
+    /* a grid, not a flex column: the flex: 1 1 0 of card-row-name would collapse its height in a column */
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+
+.about-link .card-row-name {
+    font-weight: var(--aura-font-weight-medium);
+}
+
+.about-link-description {
+    color: var(--vaadin-text-color-secondary);
+    font-size: var(--aura-font-size-s);
+    text-wrap: pretty;
+}
+
+.about-row-external {
+    flex: none;
+    color: var(--vaadin-text-color-secondary);
+    transition: color 150ms, translate 150ms;
+}
+
+.about-link:is(:hover, :focus-visible) .about-row-external {
+    color: var(--aura-accent-text-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .about-link:is(:hover, :focus-visible) .about-row-external {
+        translate: 2px 0;
+    }
+}

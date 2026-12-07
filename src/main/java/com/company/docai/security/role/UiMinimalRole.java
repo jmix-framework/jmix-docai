@@ -4,6 +4,7 @@ import io.jmix.security.model.SecurityScope;
 import io.jmix.security.role.annotation.ResourceRole;
 import io.jmix.security.role.annotation.SpecificPolicy;
 import io.jmix.securityflowui.role.UiMinimalPolicies;
+import io.jmix.securityflowui.role.annotation.MenuPolicy;
 import io.jmix.securityflowui.role.annotation.ViewPolicy;
 
 @ResourceRole(name = "msg://UiMinimalRole.name", code = UiMinimalRole.CODE,
@@ -18,4 +19,11 @@ public interface UiMinimalRole extends UiMinimalPolicies {
     @ViewPolicy(viewIds = "LoginView")
     @SpecificPolicy(resources = "ui.loginToUi")
     void login();
+
+    /**
+     * Opens the About page from the main menu.
+     */
+    @ViewPolicy(viewIds = "AboutView")
+    @MenuPolicy(menuIds = "AboutView")
+    void about();
 }
