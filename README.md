@@ -8,7 +8,7 @@
 
 🖥️ [Online Demo](https://demo.jmix.io/docai/)
 
-Jmix DocAI is a reference document management system with AI, built on [Jmix](https://www.jmix.io) 3.1. It shows developers how to build a document management system on Jmix and how to add AI to it: filling document cards from their files, assistants that answer from the documents, and search by meaning. You can clone it, run it locally with demo data in English or Russian, and read the code as an example.
+Jmix DocAI is a reference document management system with AI, built on [Jmix](https://www.jmix.io) 3.1. It shows developers how to build a document management system on Jmix and how to add AI to it: filling document cards from their files, assistants that answer from the documents, and search by meaning. You can clone it, run it locally with demo data in English, Russian, German, Spanish or Italian, and read the code as an example.
 
 ![Jmix DocAI: the dashboard, an upload by drag and drop, Fill with AI, the assistant of a document and the search by meaning](docs/promo/jmix-docai-readme.gif)
 
@@ -59,7 +59,7 @@ Employees keep documents in a folder tree in the main menu, share them with coll
 **Interface**
 
 - The Aura theme of Vaadin with the DocAI branding, in light, dark and mixed schemes
-- English and Russian
+- English, Russian, German, Spanish and Italian
 - A tour with Doc, the guide: five chapters on the upload, Fill with AI, search by meaning and the two assistants; it greets at the first sign-in in a browser and starts again from the user menu
 
 ## 🤖 AI Features
@@ -191,7 +191,7 @@ Gradle builds the jar, and Compose puts it into an image and runs it next to Ope
 docker compose --profile app up -d --build
 ```
 
-The application answers on port 8080 of the host at `/docai`. Compose passes `DOCAI_ACTIVE_PROFILE`, `DOCAI_DEMO_DATA`, `DOCAI_AI_ENABLED` and `OPENAI_API_KEY` from the environment. The stand runs with a profile of its own, `stand`, unless `DOCAI_ACTIVE_PROFILE` names another; its login form opens with `alice` filled in. Another profile, for example `prod`, leaves the login form empty, keeps one database for everybody and fills it at the first start with the set of `DOCAI_DEMO_DATA`, `en` unless the variable names `ru` or `none`.
+The application answers on port 8080 of the host at `/docai`. Compose passes `DOCAI_ACTIVE_PROFILE`, `DOCAI_DEMO_DATA`, `DOCAI_AI_ENABLED` and `OPENAI_API_KEY` from the environment. The stand runs with a profile of its own, `stand`, unless `DOCAI_ACTIVE_PROFILE` names another; its login form opens with `alice` filled in. Another profile, for example `prod`, leaves the login form empty, keeps one database for everybody and fills it at the first start with the set of `DOCAI_DEMO_DATA`, `en` unless the variable names `ru`, `de`, `es`, `it` or `none`.
 
 The `stand` profile gives every visitor a copy of the demo data of their own, made from a template when they log in: what a visitor uploads, edits or deletes, other visitors never see. The language of the login form or of the user menu chooses the demo set. A logout and a new login in the same browser return to the same copy, and switching the language discards the visitor's changes. A copy is deleted after 30 minutes without requests, which the login form then tells its visitor, and a restart deletes them all. A visitor uploads PDF, DOCX, XLSX, TXT, CSV, PNG and JPEG files only, up to 5 MB each and 20 MB per copy. The settings of the profile are described in `application-stand.properties`.
 
@@ -237,7 +237,7 @@ On Windows, use the PowerShell command from the [installation guide of the toolk
 | Variable | Default | Meaning |
 |---|---|---|
 | `DOCAI_ACTIVE_PROFILE` | `local`, `stand` in Compose | Spring profile; `local` pre-fills the login form with `admin`, `stand` with `alice` |
-| `DOCAI_DEMO_DATA` | `en` | Demo set an empty database gets at the start: `en`, `ru` or `none`; the `stand` profile ignores it and gives every visitor a copy of a set, see [Run on a stand](#run-on-a-stand) |
+| `DOCAI_DEMO_DATA` | `en` | Demo set an empty database gets at the start: `en`, `ru`, `de`, `es`, `it` or `none`; the `stand` profile ignores it and gives every visitor a copy of a set, see [Run on a stand](#run-on-a-stand) |
 | `DOCAI_DB_URL` | `jdbc:hsqldb:file:.jmix/hsqldb/docai` | JDBC URL of the database |
 | `DOCAI_DB_USERNAME` | `sa` | Database user |
 | `DOCAI_DB_PASSWORD` | empty | Database password |
@@ -254,7 +254,7 @@ On Windows, use the PowerShell command from the [installation guide of the toolk
 
 ## 🎲 Demo Data
 
-At the first start, an empty database gets the demo set that `DOCAI_DEMO_DATA` names: `en`, `ru` or `none`; on the stand, every visitor works in a copy of the set of the login form instead, see [Run on a stand](#run-on-a-stand). Both sets hold the same folders, people and scenes: 46 documents with versions, types, fields, statuses, tags, comments and access, favorites of each user, and a few items in the trash.
+At the first start, an empty database gets the demo set that `DOCAI_DEMO_DATA` names: `en`, `ru`, `de`, `es`, `it` or `none`; on the stand, every visitor works in a copy of the set of the login form instead, see [Run on a stand](#run-on-a-stand). All sets hold the same folders, people and scenes: 46 documents with versions, types, fields, statuses, tags, comments and access, favorites of each user, and a few items in the trash.
 
 | Folder | Access | What to try |
 |---|---|---|
@@ -287,7 +287,7 @@ The sets lie in `src/main/resources/com/company/docai/demo/`: `demo-data.json` a
 | `maria` | `maria` | Maria Lopez | Employee, Accounting | Controller |
 | `john` | `john` | John Doe | Employee, Legal department | Lawyer |
 
-The employees and their department roles come from the demo changelog `020-demo-users.xml`; delete it, and set `DOCAI_DEMO_DATA` to `none`, before the first start of a real deployment. The Russian set gives the employees Russian names, with the same logins and passwords.
+The employees and their department roles come from the demo changelog `020-demo-users.xml`; delete it, and set `DOCAI_DEMO_DATA` to `none`, before the first start of a real deployment. The Russian, German, Spanish and Italian sets give the employees names of their language, with the same logins and passwords.
 
 > **Warning:** these are development credentials, and the `local` profile pre-fills the login form. Before you deploy the application anywhere, change the `admin` password and run it with another profile: `stand`, which Compose sets, or, for example, `prod`.
 
